@@ -1,0 +1,300 @@
+:root {
+  /* Medical theme colors */
+  --primary: #1a73e8;
+  --primary-dark: #1557b0;
+  --primary-light: #e8f0fe;
+  --secondary: #34a853;
+  --secondary-light: #e6f4ea;
+  --warning: #fbbc04;
+  --warning-light: #fef7e0;
+  --danger: #ea4335;
+  --danger-light: #fce8e6;
+  --bg: #f5f7fa;
+  --bg-card: #ffffff;
+  --text: #202124;
+  --text-secondary: #5f6368;
+  --text-light: #9aa0a6;
+  --border: #dadce0;
+  --border-light: #e8eaed;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.06);
+
+  /* Triage severity colors */
+  --triage-i: #ea4335;
+  --triage-ii: #fbbc04;
+  --triage-iii: #34a853;
+  --triage-iv: #1a73e8;
+
+  /* XP / season colors */
+  --xp-gold: #f9ab00;
+  --xp-bg: #e8f0fe;
+  --season-bar: #1a73e8;
+  --season-bar-bg: #e8eaed;
+  --level-up: #34a853;
+
+  /* Typography */
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+  --mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ── Responsive: Tablet ── */
+@media (max-width: 768px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+/* ── Responsive: Phone ── */
+@media (max-width: 480px) {
+  :root {
+    font-size: 13px;
+  }
+  .layout-main {
+    padding: 0.75rem !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── Focus-visible (accessibility) ── */
+:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ── Touch-friendly elements ── */
+@media (hover: none) and (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── Card hover lift ── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  border: 1px solid #e8eaed;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ── Layout main area ── */
+.layout-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 768px) {
+  .layout-main {
+    padding: 1rem;
+  }
+}
+
+/* ── Button base hover states (overridden by variant classes below) ── */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  line-height: 1;
+  text-decoration: none;
+}
+.btn-base:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Print styles ── */
+@media print {
+  header, footer, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .layout-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* ── Button variant hover states ── */
+.btn-primary {
+  background: #1a73e8;
+  color: #fff;
+  border-color: #1a73e8;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #1557b0;
+  border-color: #1557b0;
+}
+.btn-primary:active:not(:disabled) {
+  background: #0d47a1;
+  border-color: #0d47a1;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #1a73e8;
+  border-color: #dadce0;
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #f1f3f4;
+  border-color: #c4c7c5;
+}
+.btn-secondary:active:not(:disabled) {
+  background: #e8eaed;
+}
+
+.btn-danger {
+  background: #ea4335;
+  color: #fff;
+  border-color: #ea4335;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #d93025;
+  border-color: #d93025;
+}
+.btn-danger:active:not(:disabled) {
+  background: #c5221f;
+  border-color: #c5221f;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #5f6368;
+  border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #f1f3f4;
+}
+.btn-ghost:active:not(:disabled) {
+  background: #e8eaed;
+}
+
+/* Button sizes */
+.btn-sm { padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+.btn-md { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.btn-lg { padding: 0.75rem 1.5rem; font-size: 1rem; }
+
+/* Button disabled (inline style handles opacity, this handles cursor) */
+.btn-base:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Touch-friendly: ensure minimum touch target on mobile */
+@media (hover: none) and (pointer: coarse) {
+  .btn-sm { min-height: 44px; }
+  .btn-md { min-height: 44px; }
+  .btn-lg { min-height: 48px; }
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9aa0a6;
+}
+
+/* ── Reduced motion (accessibility) ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
